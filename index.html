@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vitika Industries | You Ask, We Deliver</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Vitika Industries - Medical, safety and consumer electronics solutions. Respiratory care products, hospital furniture, ambulance solutions and more.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0077ff;
+      --primary-dark: #0151a8;
+      --accent: #00c2ff;
+      --bg-light: #f4f7fb;
+      --text-dark: #1f2933;
+      --text-muted: #6b7280;
+      --white: #ffffff;
+      --shadow-soft: 0 14px 40px rgba(15, 23, 42, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --max-width: 1120px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(180deg, #e7f0ff 0%, #f9fbff 45%, #ffffff 100%);
+      scroll-behavior: smooth;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Layout Utility */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.05em;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.3rem 0 3.8rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-bottom: 0.9rem;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3.1vw, 2.8rem);
+      line-height: 1.15;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      max-width: 520px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.7rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-badge {
+      padding: 0.35rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      padding: 0.7rem 1.4rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(148, 163, 184, 0.6);
+      color: var(--text-dark);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+    }
+
+    /* Hero card (right) */
+    .hero-card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, #e0f2fe 0, #ffffff 45%, #eff6ff 100%);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -60px;
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.15), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(59, 130, 246, 0.18), transparent 55%);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-card-chip {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 118, 110, 0.08);
+      color: #0f766e;
+    }
+
+    .hero-card-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-tag {
+      padding: 0.7rem 0.8rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .hero-tag span:first-child {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .hero-tag span:last-child {
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .hero-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .status-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: rgba(22, 163, 74, 0.12);
+      color: #166534;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section {
+      padding: 3.2rem 0;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 2.1rem;
+    }
+
+    /* Three-column cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.35rem 1.6rem;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.08), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Highlight / stats row */
+    .highlight {
+      background: var(--bg-light);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem 1.7rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 1.6rem;
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
+    }
+
+    .highlight-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .highlight-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text-dark);
+    }
+
+    .highlight-stat {
+      text-align: center;
+      padding: 1.2rem 0.8rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .highlight-stat span {
+      display: block;
+    }
+
+    .highlight-stat .big {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .highlight-stat .label {
+      font-size: 0.85rem;
+      opacity: 0.95;
+    }
+
+    /* Online platforms */
+    .platforms {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .platform-pill {
+      min-width: 130px;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+    }
+
+    .platform-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(148, 163, 184, 0.7);
+    }
+
+    /* Quote section */
+    .quote {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote::before {
+      content: "“";
+      position: absolute;
+      font-size: 5rem;
+      color: rgba(37, 99, 235, 0.13);
+      top: -10px;
+      left: 20px;
+      font-weight: 700;
+    }
+
+    .quote-text {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .quote-author {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Services cards (3) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .service-card {
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.3rem 1.5rem;
+      background: #ffffff;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+      font-size: 0.85rem;
+    }
+
+    .service-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .service-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-list {
+      list-style: none;
+      margin-top: 0.3rem;
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .service-bullet {
+      margin-top: 0.3rem;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 1.8rem;
+    }
+
+    .contact-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.4rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.86rem;
+    }
+
+    .contact-item {
+      margin-bottom: 0.9rem;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .contact-value {
+      margin-top: 0.25rem;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .contact-form {
+      background: linear-gradient(135deg, #0f172a, #020617);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.4rem 1.7rem;
+      color: #e5e7eb;
+    }
+
+    .contact-form-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-form-sub {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+    }
+
+    .form-field label {
+      color: #e5e7eb;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 0.55rem 0.65rem;
+      background: rgba(15, 23, 42, 0.9);
+      color: #f9fafb;
+      font-family: inherit;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .form-field textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
+    }
+
+    .form-actions {
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit {
+      padding: 0.65rem 1.3rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* Footer */
+    footer {
+      padding: 1.6rem 0 1.4rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--primary-dark);
+      font-weight: 500;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .highlight,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 2.4rem;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .grid-3,
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav ul {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .grid-3,
+      .services-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      section {
+        padding: 2.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-badge">VI</div>
+        <span>VITIKA INDUSTRIES</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#specs">Our Solutions</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#online">Available Online</a></li>
+          <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-tag">
+          <span class="pill-dot"></span>
+          Trusted medical & safety solutions since 2018
+        </div>
+        <h1 class="hero-title">
+          Your Health Is Our Top Priority.<br />
+          <span>You Ask, We Deliver.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Vitika Industries manufactures, imports, and supplies high-quality medical, safety,
+          and consumer electronics solutions for B2C, B2B, and B2G clients worldwide.
+        </p>
+
+        <div class="hero-badges">
+          <div class="hero-badge">Medical • Safety • Consumer Electronics</div>
+          <div class="hero-badge">End-to-end hospital & ambulance solutions</div>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#services" class="btn-primary">Explore Services</a>
+          <a href="#contact" class="btn-outline">Get in Touch</a>
+        </div>
+
+        <div class="hero-meta">
+          <div>
+            <strong>90,000+</strong>
+            Global customers served
+          </div>
+          <div>
+            <strong>Ready-to-use</strong>
+            Hospital & ambulance setups
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Right Card -->
+      <aside class="hero-card">
+        <div class="hero-card-inner">
+          <div class="hero-card-title">
+            Home & Hospital Care Suite
+            <span class="hero-card-chip">Turnkey Setup</span>
+          </div>
+          <p class="hero-card-sub">
+            Complete solutions for patient care – from equipment delivery to installation and medical staff arrangement.
+          </p>
+
+          <div class="hero-card-grid">
+            <div class="hero-tag">
+              <span>Equipment</span>
+              <span>Oxygen concentrators, ventilators, monitors & more</span>
+            </div>
+            <div class="hero-tag">
+              <span>Care Team</span>
+              <span>Qualified nurses & caregivers on request</span>
+            </div>
+            <div class="hero-tag">
+              <span>Setup</span>
+              <span>On-site installation at home or hospital</span>
+            </div>
+            <div class="hero-tag">
+              <span>Support</span>
+              <span>Emergency response & rental options</span>
+            </div>
+          </div>
+
+          <div class="hero-card-foot">
+            <div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">Service Regions</div>
+              <div style="font-size:0.9rem;font-weight:600;">Pan-India & Global Exports</div>
+            </div>
+            <div class="status-pill">Available 24x7*</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Vitika Industries</h2>
+      <p class="section-subtitle">
+        Established in 2018, Vitika Industries has built a strong reputation for manufacturing and exporting
+        reliable medical, safety, and consumer electronics equipment, serving customers across the globe.
+      </p>
+      <div class="highlight" style="margin-top:1.5rem;">
+        <div>
+          <div class="highlight-title">A single partner for critical care solutions</div>
+          <p class="highlight-text">
+            From hospitals and clinics to government and enterprise clients, we provide tailored equipment
+            and service packages that meet specific needs and regulatory requirements. Our team ensures
+            that every solution delivers the highest quality of care, whether installed in a hospital, an
+            ambulance, or the comfort of your home.
+          </p>
+        </div>
+        <div class="highlight-stat">
+          <span class="big">2018</span>
+          <span class="label">Year of Establishment</span>
+          <span style="margin-top:0.4rem;font-size:0.75rem;opacity:0.9;">
+            Serving B2C • B2B • B2G customers
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specifications / Solutions -->
+  <section id="specs">
+    <div class="container">
+      <h2 class="section-title">Our Specifications & Solutions</h2>
+      <p class="section-subtitle">
+        Every project is built around your clinical needs — from customised equipment packages to installation
+        and medical staff deployment for continuous patient care.
+      </p>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-inner">
+            <div class="card-icon">🏥</div>
+            <h3 class="card-title">Customized Solutions</h3>
+            <p class="card-text">
+              Solutions designed to match your unique requirements, ensuring the highest quality of care for
+              patients at home, in clinics, or in full-scale hospitals.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-inner">
+            <div class="card-icon">⚙️</div>
+            <h3 class="card-title">Setup & Installation</h3>
+            <p class="card-text">
+              Our expert team sets up and installs all medical equipment on-site, so your staff can focus
+              on delivering care from day one.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-inner">
+            <div class="card-icon">👨‍⚕️</div>
+            <h3 class="card-title">Medical Staff Arrangement</h3>
+            <p class="card-text">
+              When required, we arrange qualified nurses and caregivers to provide round-the-clock care and
+              support, completing the circle of service.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rental & Emergency -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Great Service For You</h2>
+      <p class="section-subtitle">
+        Whether you’re setting up a new facility or managing a temporary requirement, Vitika Industries keeps
+        critical care equipment within reach.
+      </p>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-inner">
+            <div class="card-icon">📦</div>
+            <h3 class="card-title">Rental Equipment Supply</h3>
+            <p class="card-text">
+              Essential medical equipment such as hospital beds, oxygen concentrators, ventilators, monitors,
+              infusion pumps and more are available on a flexible rental basis.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-inner">
+            <div class="card-icon">🚑</div>
+            <h3 class="card-title">Emergency Response</h3>
+            <p class="card-text">
+              Access to emergency medical services and equipment support helps you respond quickly to critical
+              situations and protect patient outcomes.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-inner">
+            <div class="card-icon">🏗️</div>
+            <h3 class="card-title">Ready-to-Use Hospitals</h3>
+            <p class="card-text">
+              End-to-end hospital solutions including buildings, diagnostics, pharmacies, stores, and complete
+              equipment as per your project scope.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <div class="highlight">
+          <div>
+            <div class="highlight-title">End-to-End Hospital & Project Builds</div>
+            <p class="highlight-text">
+              We specialise in turnkey hospitals – from furniture and diagnostic equipment to pharmacies and
+              storage. Partner with us to transform an empty space into a fully functional healthcare facility
+              that meets your specifications on time.
+            </p>
+          </div>
+          <div class="highlight-stat">
+            <span class="big">90,000+</span>
+            <span class="label">Customers Served</span>
+            <span style="margin-top:0.4rem;font-size:0.75rem;">
+              Backed by strong global trust
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Core Service Lines</h2>
+      <p class="section-subtitle">
+        Comprehensive solutions across respiratory care, ambulance setups, and hospital furniture – designed to
+        keep your infrastructure efficient, compliant, and future-ready.
+      </p>
+
+      <div class="services-grid">
+        <!-- Respiratory care -->
+        <article class="service-card">
+          <div class="service-label">Product Line</div>
+          <h3 class="service-title">Respiratory Care Equipment</h3>
+          <p>
+            Complete respiratory care portfolio for hospitals, clinics, and home-care setups.
+          </p>
+          <ul class="service-list">
+            <li><span class="service-bullet"></span>BiPAP &amp; CPAP machines</li>
+            <li><span class="service-bullet"></span>Ventilators &amp; oxygen concentrators</li>
+            <li><span class="service-bullet"></span>Oxygen cylinders &amp; flow devices</li>
+            <li><span class="service-bullet"></span>Spirometers &amp; pulse oximeters</li>
+            <li><span class="service-bullet"></span>Supporting accessories &amp; consumables</li>
+          </ul>
+        </article>
+
+        <!-- Ambulance -->
+        <article class="service-card">
+          <div class="service-label">Turnkey Solution</div>
+          <h3 class="service-title">Complete Ambulance Solutions</h3>
+          <p>
+            Fully equipped ambulance solutions, from fabrication to critical care equipment.
+          </p>
+          <ul class="service-list">
+            <li><span class="service-bullet"></span>Ambulance vehicle &amp; interior fabrication</li>
+            <li><span class="service-bullet"></span>Oxygen cylinders &amp; suction pumps</li>
+            <li><span class="service-bullet"></span>Scoop stretchers &amp; trolleys</li>
+            <li><span class="service-bullet"></span>Autoloader stretchers &amp; wheelchairs</li>
+            <li><span class="service-bullet"></span>Infusion pumps &amp; vital monitoring devices</li>
+          </ul>
+        </article>
+
+        <!-- Hospital furniture -->
+        <article class="service-card">
+          <div class="service-label">Infrastructure</div>
+          <h3 class="service-title">Complete Hospital Furniture</h3>
+          <p>
+            Durable, functional furniture designed for demanding healthcare environments.
+          </p>
+          <ul class="service-list">
+            <li><span class="service-bullet"></span>Hospital beds &amp; bedside tables</li>
+            <li><span class="service-bullet"></span>Examination tables &amp; patient chairs</li>
+            <li><span class="service-bullet"></span>Instrument &amp; dressing trolleys</li>
+            <li><span class="service-bullet"></span>Specialised furniture as per requirement</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Online Platforms -->
+  <section id="online">
+    <div class="container">
+      <h2 class="section-title">Available Online</h2>
+      <p class="section-subtitle">
+        Vitika Industries products are easily accessible across leading marketplaces, enabling fast procurement
+        for individuals, businesses, and government institutions.
+      </p>
+
+      <div class="platforms">
+        <div class="platform-pill">
+          <span class="platform-dot"></span>
+          <span>Amazon</span>
+        </div>
+        <div class="platform-pill">
+          <span class="platform-dot"></span>
+          <span>Flipkart</span>
+        </div>
+        <div class="platform-pill">
+          <span class="platform-dot"></span>
+          <span>IndiaMART</span>
+        </div>
+        <div class="platform-pill">
+          <span class="platform-dot"></span>
+          <span>Government e-Marketplace</span>
+        </div>
+        <div class="platform-pill">
+          <span class="platform-dot"></span>
+          <span>TradeIndia</span>
+        </div>
+        <div class="platform-pill">
+          <span class="platform-dot"></span>
+          <span>eBay</span>
+        </div>
+        <div class="platform-pill">
+          <span class="platform-dot"></span>
+          <span>Exporter India</span>
+        </div>
+        <div class="platform-pill">
+          <span class="platform-dot"></span>
+          <span>Walmart</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section>
+    <div class="container">
+      <div class="quote">
+        <p class="quote-text">“You Ask We Deliver.”</p>
+        <p class="quote-author">— CEO &amp; Owner, Vitika Industries</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-subtitle">
+        Share your requirements and our team will design a tailored solution for your hospital, ambulance fleet,
+        or home-care setup.
+      </p>
+
+      <div class="contact-grid">
+        <!-- Contact Details -->
+        <div class="contact-card">
+          <div class="contact-item">
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+91 7257878299</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label">Website</div>
+            <div class="contact-value">www.vitikaindustries.com</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label">Email</div>
+            <div class="contact-value">vitikaindustries@gmail.com</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label">Head Office</div>
+            <div class="contact-value">
+              F-36, Opposite side of Zoological Survey of India office,<br />
+              Kanti Factory Road, Vijay Nagar (Hanuman Nagar),<br />
+              Patna, Bihar – 800026, India
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form (non-functional demo) -->
+        <form class="contact-form">
+          <div class="contact-form-title">Share Your Requirement</div>
+          <div class="contact-form-sub">
+            This enquiry form is for demonstration. It can be integrated with email or CRM as per your needs.
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="name">Full Name</label>
+              <input id="name" type="text" placeholder="Enter your name" />
+            </div>
+            <div class="form-field">
+              <label for="org">Hospital / Organisation</label>
+              <input id="org" type="text" placeholder="Organisation name" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone</label>
+              <input id="phone" type="tel" placeholder="+91-" />
+            </div>
+          </div>
+
+          <div class="form-field" style="margin-top:0.5rem;">
+            <label for="message">Requirement Details</label>
+            <textarea id="message" placeholder="Briefly describe your project, equipment or service needs."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-submit">Send Enquiry (Demo)</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Vitika Industries. All rights reserved.
+      &nbsp;|&nbsp;
+      FOR PROJECT PURPOSE ONLY (ADITYA SINGH)
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
